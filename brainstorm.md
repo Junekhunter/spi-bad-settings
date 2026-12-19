@@ -2,7 +2,7 @@
 
 June's 12-14 reading note on Kovařík's "Can we find a setting, similar to the 'bandits become farmers' setting, where SPI makes things very bad?" → "Go go gadget subagents. Use random worldbuilding terms in prompt as a source of heat."
 
-Four general-purpose subagents each got the same brief (brief text at the bottom) plus four random seed terms. **Everything here is subagent output: unchecked reasoning, and the payoff numbers are theirs.** Claude's triage is at the top. The raw reports are below it.
+Four general-purpose subagents each got the same brief (brief text at the bottom) plus four random seed terms. **Everything here is subagent output: unchecked reasoning, and the payoff numbers are theirs.** Claude's triage is at the top. The raw reports (each subagent's full final output, verbatim) are below it.
 
 ## Claude's triage
 
@@ -29,55 +29,173 @@ I checked the payoff arithmetic of the key candidates against Kovařík's table 
 
 ## Raw report A — seeds: famine-granary, drowned-city, succession-crisis, sky-whale
 
-**C1. Famine granary: SPI turns extortion into raiding.** Hill raiders take a grain tithe from a famine-year town. Add one bandit column to Kovařík's M, "raid" (seize by force, no demand), paying (−3, 2) whatever the caravan does. Without SPI: giving in dominates, and demand (3) beats raid (2), so the outcome is (3,3) with no violence. With SPI: the caravan is told to resist (9 > 4), and against resist the bandits compare no-SPI −2, SPI −1, raid 2, so they raid. The unique equilibrium is (resist, raid) = (−3, 2), i.e. violence in every encounter. Analogue: protection rackets or ransomware turning into destructive seizure. *Novelty: new as an objection; it is Kovařík's opt-out structure with unconditional harm as the outside option.* Weakest link: bandits who can raid may already set their demand by the raid payoff.
+*Verbatim final output of the subagent.*
 
-**C2. Sky-whales: threats move to whoever has no surrogate.** Herder clans adopt SG. Extortioners who need revenue R shift all effort to sentient, unrepresented sky-whales, and executed threats against them rise. Coercion is conserved but lands on the defenceless. Analogue: AIs with SPI infrastructure deflect threats onto animals, digital minds, or states without aligned representatives (burglar alarms moving burglary next door). *Novelty: new as a framing (displacement onto third parties); structurally C1 with "threaten someone else" as the outside option.* Weakest link: if R isn't fixed, there is less displacement.
+I read 03 (the caravan/meta-game section and the open questions) closely, the relevant parts of 01, and grepped 05 and 08 for PI/FI and the default-demands material. 02, 04 and 06–07 were not read. Five candidates follow, ordered by how strong I think they are.
 
-**C3. Drowned city: cheap executions buy credibility that carries over.** A_ISO means a surrogate execution truthfully reveals the real-game policy. Hardliners build a "carries out threats" reputation at surrogate prices, then cash it in against counterparties with no SPI. Hardliners pay less and win under selection. *Novelty: mostly A_SF; the new part is spillover across games, which can hold even when PI and FI are satisfied.* Weakest link: observers discount surrogate executions; it needs partial SPI coverage.
+**C1. Famine granary: SPI turns extortion into raiding (seeds: famine-granary)**
+1. **Setting:** Hill raiders take a grain tithe from a famine-year granary town. Under SPI, when the town refuses, the town is merely embarrassed instead of being burned.
+2. **Mechanism:** Take Kovařík's meta-game M and add one bandit column, "raid": seize by force with no demand, payoff (−3, 2) whatever the caravan does. Without SPI, giving in dominates for the caravan and demanding (3) beats raiding (2) for the bandits, so the outcome is (3,3) and no violence. With SPI, the caravan is instructed to resist (9 > 4). The bandits' options against resist are no-SPI −2, SPI −1, raid 2, so they raid. The unique equilibrium is (resist, raid) = (−3, 2): violence in every encounter. There is no mixed escape, because resist strictly beats give-in as soon as raiding has any probability.
+3. **Analogue:** extortion (protection rackets, ransomware) is a substitute for force. Make coercion unprofitable and a capable predator switches to destructive seizure.
+4. **Novelty:** new as an objection, though it is the closest direct answer to Kovařík's "very bad" question. It is his opt-out structure with the outside option being unconditional harm, not farming or leaving. A raid is not a bargaining failure, so SPI cannot cover it.
+5. **Weakest link:** it needs raiding to be worse for the bandits than the tithe but better than a resisted surrogate demand. A defender can say that bandits who are able to raid already set their demand by the raid payoff.
 
-**C4. Succession crisis: token wars aren't self-enforcing.** A token duel replaces a civil war, but the loser keeps their army, so a loser with p > 0.4 reneges. Both sides also bargain harder up front, so there are more duels and therefore more wars. *Novelty: weak to medium; SPI assumes binding commitments.*
+**C2. Sky-whales: threats move to whoever has no surrogate (seeds: sky-whale)**
+1. **Setting:** Sky-whales are sentient, ownerless and unrepresented. Herder clans adopt surrogate goals, so extortioners can no longer profit from the clans.
+2. **Mechanism:** The extortioner needs revenue R and can target protected clans (P) or whale-pods (W, whose sympathisers have no SG-capable agent). After SPI, P resists as in C1, so all extortion effort shifts to W. W's guardians have limited capacity to give in, so executed threats against W rise. Summed over targets, coercion is conserved, but it lands on those least able to defend themselves.
+3. **Analogue:** frontier AIs with SG/SPI infrastructure deflect threats onto animals, digital minds, or states without aligned representatives. Burglar alarms move burglary to the neighbours.
+4. **Novelty:** new as a framing (the list has nothing on displacement onto third parties). Structurally it is C1's outside-option argument with "threaten someone else" as the outside option.
+5. **Weakest link:** if R is not fixed (extortion is opportunistic, not a quota), there is less displacement and the total may fall.
 
-**C5. Unbounded surrogate as a lever.** Baumann's continuous, unbounded surrogate extracts arbitrarily much real value. *Weak: an action-override SPI makes V's size irrelevant.*
+**C3. Drowned city: cheap executions buy credibility that carries over (seeds: drowned-city)**
+1. **Setting:** An upstream dam-lord threatens to flood a city. Under SPI he instead floods an empty ritual quarter, which costs him almost nothing.
+2. **Mechanism:** A_ISO implies that a surrogate execution truthfully reveals the real-game policy. That is the whole point of A_ISO. So a hardliner can build a reputation as "the one who carries out threats" at surrogate prices, then cash it in against counterparties with no SPI (newcomers, misclassified threats, failed contracts), where it forces bigger concessions or real executions against other hardliners. Hardliners pay less for being hardline, so they win under the same selection dynamic Kovařík describes.
+3. **Analogue:** an AI agent trained or evaluated in a world mostly covered by SPI learns that following through is cheap, and that disposition carries into games without SPI.
+4. **Novelty:** mostly A_SF (selection toward aggression once downside is lower). The genuinely new part is the spillover across games: it can hold even when the threatener satisfies PI and FI, because the policy never changes, only the cost of demonstrating it.
+5. **Weakest link:** observers might rationally discount surrogate executions, and it assumes SPI coverage is only partial.
 
-Verdict (agent A): C1 is strongest. It answers Kovařík's open question in his own table without relying on A_SF, signalling or FI. Pair it with C2.
+**C4. Succession crisis: token wars are not self-enforcing (seeds: succession-crisis)**
+1. **Setting:** Two heirs. Real civil war costs each side 4, and the winner gets the realm (10). The SPI replaces the war with a token duel that has the same win odds.
+2. **Mechanism:** Real war settles the matter by itself because the loser is destroyed. After a token loss the loser still has a full army. Reneging pays 10p−4 against 0, so a loser with p > 0.4 (any symmetric case) attacks. Expecting conflict to be token, both heirs also bargain harder up front, so they reach the duel more often, and then the real war follows. The result is more wars than with no SPI, plus a lost-trust premium.
+3. **Analogue:** arbitration between AI-controlled blocs where the losing party keeps full capability.
+4. **Novelty:** weak to medium. It combines A_SF with the fact that SPI assumes binding commitments. It is not on the objection list, but defenders treat it as an assumption, not an objection.
+5. **Weakest link:** "SPI presupposes enforceable outcome mappings." That is true by definition, which makes this an implementation objection.
+
+**C5. Unbounded surrogate as a lever (seeds: sky-whale + famine-granary)**
+1. **Setting:** A herding nation follows Baumann's own fix and adopts a continuous, unbounded surrogate (disvaluing whale-songs sung in a minor key, scaled by length) so that escalation goes into the surrogate.
+2. **Mechanism:** Under U alone, concessions are capped by U's stakes. Under U+V with V unbounded, a long enough song extracts arbitrarily much real value, including granaries and permission to harm third parties. Resources flow to the agents willing to threaten.
+3. **Analogue:** a literal utility-modification surrogate goal in an AI with an unbounded penalty term.
+4. **Novelty:** partly new. It is a side effect of Baumann's escalation fix, close to "the surrogate gets cheap to threaten."
+5. **Weakest link:** it only hits the literal surrogate goal. Isomorphic action-override SPIs respond to surrogate threats as they would to the original threat, so V's magnitude never matters. Weak.
+
+**Verdict:** C1 is the strongest. With one added column it answers Kovařík's open question in his own payoff table: SPI moves the unique equilibrium from bloodless tribute (3,3) to violence in every encounter (−3,2). It does not depend on A_SF, signalling or foreknowledge failures, only on the threatener having a non-coercive harmful outside option. C2 is its s-risk-flavoured generalisation and is worth pairing with it. C3 is interesting but mostly A_SF, and C4–C5 are weak.
 
 ## Raw report B — seeds: heresy-trial, tidal-lock, ancestor-ghosts, border-fort
 
-**1. Border-fort: bandits move to the periphery.** SPI caravans move between border forts, and villages beyond can't make verifiable commitments. Against SPI caravans the bandits get −1 and farming pays 1, but raiding a non-SPI village pays v=2, so all bandits switch to the villages. Real-goal threats against non-participants go from ≈0 to every bandit group. Analogue: an SPI club of frontier AIs pushes extortion onto humans or opaque minds. *Novelty: Kovařík's meta-game with "threaten someone else" as the outside option. A direct "very bad" answer, not a new mechanism.* Weakest link: needs sunk threat capacity with v > farming.
+*Verbatim final output of the subagent.*
 
-**2. Tidal-lock: participation independence forces hardening to be unconditional.** PI forbids "resist only against SPI users". With p = the share of threateners using SPI, resist pays 9p − 2(1−p) and give-in pays 4p + 3(1−p), so resist wins once p > 0.5 and the population hardens unconditionally. Locked-in non-SPI threateners (share 1−p) meet resisters, so real threats get executed: 0 → 1−p (e.g. 0.4 at p=0.6). *Novelty: at root A_SF. The new part is that PI, the safeguard, is what turns FI failure into a global policy that spills over.* Weakest link: rational non-SPI threateners stop demanding, so the harm lasts only while some stay locked in or during the transition.
+**1. Border-fort: the bandits don't become farmers, they move to the periphery**
+*Setting:* Transparent SPI-capable caravans go between border forts. Beyond the forts are villages that can't make verifiable commitments (no transparency).
+*Mechanism:* This is Kovařík's M' with a malign opt-out. Bandits face SPI caravans with the meta-equilibrium (resist, use SPI), which pays them -1. Farming pays 1. Raiding a non-SPI village pays v=2 (poorer target). Before SPI they ignore villages because caravans pay 3. After SPI they all switch to villages. Real-goal threats against non-participants go from about 0 to every bandit group, and resisting villages get executed threats.
+*Analogue:* An SPI club of frontier AIs pushes extortion onto humans or opaque minds that can't sign.
+*Novelty:* Not a new mechanism. It is Kovařík's A_SF meta-game with the outside option turned into "threaten someone else". It is, though, a direct "very bad" answer to his open question.
+*Weakest link:* It needs sunk threat capacity, with v > farming.
 
-**3. Ancestor-ghosts: the design criteria push the surrogate toward something that can suffer.** Threatener-neutrality wants the surrogate's vulnerability to track the real goal; it must also be credible and reflectively stable. The surrogate that best meets all three is a near-copy of what's valued: simulations of the protected people. SPI keeps the execution rate, so executions become simulated suffering, and these rise as simulation gets cheap. *Novelty: partly threatener-neutrality plus the surrogate getting cheap. New: the desiderata themselves converge on surrogates that can suffer, and Pareto is measured over the players only.* Weakest link: an abstract surrogate (accepting imperfect neutrality), or override-SPI with no real execution.
+**2. Tidal-lock: participation independence forces hardening to be unconditional**
+*Setting:* A tidally locked world's terminator holds old committed raiders, legacy agents whose threat policies are locked in.
+*Mechanism:* PI forbids a caravan's demands from depending on whether the counterpart participates, so "resist only against SPI users" isn't allowed. Let p be the share of threateners using SPI. Resist pays 9p − 2(1−p); give in pays 4p + 3(1−p). Resist wins once p > 0.5, so the population moves to resisting unconditionally. The share (1−p) of locked non-SPI threateners now meets resisters, and real threats get executed. The execution rate goes from 0 to 1−p, for example 0.4 at p=0.6.
+*Analogue:* PI-compliant AIs harden everywhere, and the cost falls on legacy or non-transparent counterparts.
+*Novelty:* At root this is A_SF. The new part is that PI, the safeguard, is what turns an FI violation into a global policy that spills over.
+*Weakest link:* Rational non-SPI threateners adapt and stop demanding. The harm lasts only as long as some threateners stay locked in, or during the transition.
 
-**4. Heresy-trial: executing threats to test sincerity.** To check that the target really disvalues the surrogate, the threatener carries out surrogate threats as probes. SG makes probing cheap, so executions rise. *Mostly reduces to the surrogate being cheap to threaten plus 03's signalling problems. Weak.*
+**3. Ancestor-ghosts: the design criteria push the surrogate toward something that can suffer**
+*Setting:* Clans agree to threaten simulated ancestor-ghosts instead of living kin.
+*Mechanism:* Baumann wants the surrogate to be threatener-neutral, so its vulnerability should track the real goal. It also has to be credible to the threatener and reflectively stable. The surrogate that best meets all three is a near-copy of what is actually valued: simulations of the protected people. SPI keeps the execution rate the same by construction, so executed threats still happen, now as simulated suffering. Simulations get cheaper over time, which is Baumann's drift worry, so executions rise.
+*Analogue:* Threats redirected onto sim-copies or digital minds that "both sides agree aren't real".
+*Novelty:* It is partly threatener-neutrality plus the surrogate getting cheap to threaten. What is new: the desiderata themselves converge on surrogates that can suffer. Pareto is measured over the players only.
+*Weakest link:* Pick an abstract surrogate and accept imperfect neutrality, or use the override interpretation, where nothing is actually executed.
 
-Verdict (agent B): #2 is strongest: a numerical threshold, real-threat executions above baseline, and PI as the driver. #1 is the cleanest literal answer to Kovařík. #3 is the most s-risk-relevant.
+**4. Heresy-trial: executing threats to test sincerity**
+*Setting:* An inquisition has to check that a target truly fears the effigy and isn't just claiming to.
+*Mechanism:* Deflection only works if the threatener believes the target disvalues the surrogate as much as the real goal; otherwise it threatens the real goal. Under incomplete information, the cheapest test is to carry out a surrogate threat and watch the response. SG makes that probe cheap, so executions happen as information gathering, above the no-SPI rate. If the target's welfare tracks its actual utility function (with the surrogate term), each probe hurts as much as a real executed threat.
+*Analogue:* Red-team or ordeal probing of AIs whose surrogate disvalue is felt.
+*Novelty:* Mostly reduces to the surrogate being cheap to threaten, plus the signalling problems in 03. The point that "harmless" is measured on world-states and not on the target's welfare is a bit sharper.
+*Weakest link:* Transparency or source-code proofs make probing unnecessary.
+
+**Verdict:** #2 is the strongest. It has a numerical threshold (p > 0.5), it raises executions of *real* threats above the no-SPI baseline, and it turns PI, the agenda's own safeguard, into what drives the damage.
+#1 is the cleanest literal answer to Kovařík's "very bad" question, but its mechanism is his.
+#3 is the most s-risk-relevant if surrogate design ends up looking like simulation. #4 is weak.
 
 ## Raw report C — seeds: river-dam, dragon-hoard, oracle, pirate-charter
 
-**1. Oracle: harder commitments fall on non-adopters.** Threat policies are published before targets' types are visible. The warlord picks an execution probability q. Let p be the share of targets with a surrogate. The cost of executing is p·c_s + (1−p)·c_r, which falls as p rises, so the best q moves towards 1. Non-adopters who refuse now face q≈1. *Mostly new: aggression spreads through pooled commitments to people who never signed.* Weakest link: it needs an interior optimum for q without SPI, and threateners unable to tell types apart.
+*Verbatim final output of the subagent.*
 
-**2. River-dam: deterrence protecting third parties.** A dam-keeper deters pirates from raiding villages by threatening to flood their port. Flooding costs him too, so he is eager to sign an SPI. If A_SF fails, raids follow and villages that never signed pay. This is moral hazard. *Reduces to A_SF plus Kovařík's good-threats and bad-actors remarks. New: the moral-hazard framing.*
+I read 03 in full around the caravan/bandit meta-game (M, M′, M_a), the evolutionary-dynamics paragraph and the closing questions, which also ask: "Can we find a setting where threats get carried out … *because* of [SPI]?" I skimmed 01 (Baumann's desiderata: threatener-neutrality, threats against both goals, credibility). I only went into 04, 05 and 08 as far as the brief's summary of them.
 
-**3. Dragon-hoard: real threats as a costly signal.** Surrogate threats are near cheap talk, so high-resolve dragons signal by threatening the real hoard. The real channel gains signalling value. *The threatener-side mirror of 03's signalling point. Partly new.*
+---
 
-**4. Pirate-charter: easier entry spreads coercion.** The surrogate must be slightly more attractive to threaten, so marginal entrants are pulled into coercion. Replicator dynamics grow the coercive population. *Mostly "surrogate gets cheap to threaten".*
+**1. Oracle: harder commitments fall on non-adopters**
 
-Verdict (agent C): #1 is strongest. It holds even if A_SF holds perfectly between adopters.
+- **Setting:** An oracle publishes each warlord's threat policy in advance. Commitments are made before anyone can see whether a given target has a surrogate. That is Baumann's credibility problem, so it is a fair assumption.
+- **Mechanism:** The warlord picks an execution probability q for refusals. His expected cost is q·(1−g(q))·[p·c_s + (1−p)·c_r], where p is the share of targets with a surrogate, c_s is the cheap cost of a surrogate execution and c_r the cost of a real one. As p rises, the blended cost falls and the best q moves from a middle value towards 1. Non-adopters who refuse (principled refusers, people who misread the threat, legacy systems) now face q≈1 instead of a moderate q. So the more SPI spreads, the more *real* threats get carried out. This directly answers Kovařík's second question.
+- **Analogue:** An AI coercion policy tuned against SPI-equipped counterparts, then applied to humans or animals.
+- **Novelty:** Mostly new. It is a cousin of A_SF, but the aggression spreads through pooled commitments to people who never signed.
+- **Weakest link:** It needs an interior optimum for q without SPI. If commitment races already push q to 1, nothing changes. It also needs the threatener to be unable to tell types apart.
+
+**2. River-dam: deterrence protecting third parties**
+
+- **Setting:** The dam-keeper deters pirates from raiding downstream villages by threatening to flood their port.
+- **Mechanism:** Flooding is costly for the dam-keeper too, so he is *eager* to sign an SPI with the pirates (surrogate flood, cost 0.5 instead of 5). Pirate payoffs: refrain 0; raid +3−5=−2 without SPI, +3−0.5=+2.5 with it. If A_SF holds, the pirates still refrain. If it fails, raids follow, and the cost (−3 per raid) lands on villages that never signed. This is moral hazard: "Pareto" only counts the signatories, and the people who choose SPI don't carry the risk of it failing. If the dam-keeper then opts out, it collapses into Kovařík's rangers case.
+- **Analogue:** Police, deterrence or MAD-style threats that protect civilians, defanged by a bilateral SPI.
+- **Novelty:** It reduces to A_SF plus Kovařík's "good threats" question and his "empowering bad actors" remark. The new part is the moral-hazard framing and the fact that deterrers would self-select into signing.
+- **Weakest link:** With ideal A_SF agents the pirates still refrain.
+
+**3. Dragon-hoard: real threats as a costly signal**
+
+- **Setting:** Every hoard has an effigy surrogate. Burning the effigy is cheap for the dragon, so effigy threats are close to cheap talk.
+- **Mechanism:** Under incomplete information about resolve, high-resolve dragons separate themselves by threatening the *real* hoard. That threat is credible precisely because carrying it out is costly. Before SPI, every threat pooled on the real target, but only "serious" ones get executed now, so the sign is unclear. What does happen: the real channel gains a signalling value it never had, so a stable fraction of high-stakes threats goes around the surrogate.
+- **Analogue:** Hard-line actors showing resolve by refusing the norm everyone else has adopted.
+- **Novelty:** The threatener-side mirror of "refusing SPI as a signal" (03). Partly new.
+- **Weakest link:** Kovařík's "respond as before" policy would deny high-resolve types any extra leverage from the real channel. It is unclear whether that is incentive-compatible under private resolve.
+
+**4. Pirate-charter: easier entry spreads coercion**
+
+- **Setting:** Raiding a real hoard takes warships, but anyone with a rowboat can threaten the surrogate. The surrogate has to be at least slightly *more* attractive to threaten, or threats won't be deflected onto it.
+- **Mechanism:** Threatener-neutrality pulls against deflection, so even a slightly cheaper surrogate pulls marginal entrants into coercion. Under 03's exp-utility replicator dynamic, coercive strategies grow in the population, and those agents also meet targets without surrogates.
+- **Analogue:** Cheap extortion of AI systems training up a population of capable extortion agents.
+- **Novelty:** Mostly reduces to "surrogate gets cheap to threaten" (01). The selection-and-spillover step is the only new part.
+- **Weakest link:** A surrogate with exactly the same cost, and ties broken towards the surrogate.
+
+I dropped one more idea as too weak: a bounded vs unbounded surrogate dilemma (bounded means combined threats, unbounded means stakes escalate). Capping the response, as Kovařík's "respond as before" policy does, removes it, and the combined-threat half is Baumann's own point.
+
+---
+
+**Verdict:** #1 (oracle commitment hardening) is the strongest. It answers Kovařík's open question about threats being carried out *because of* SPI. It still works if A_SF holds perfectly between adopters, since the harm goes to non-adopters through pooled commitments. And it points the s-risk way: more real threats carried out. Its weak spot is empirical: whether threat policies are really set before targets' types can be seen.
 
 ## Raw report D — seeds: glacier-mine, fungal-forest, gambling-den, dream-courier
 
-**1. Glacier-mine: mixed population, real conflict goes from 0 to c.** Haulers fix policy before meeting a jumper, and a share c of jumpers can't join SPI. Resist pays 9−11c and give in pays 4−c, so haulers resist when c < ½. Executed real threats: 0 → c. Haulers still gain overall, so they push for SPI. *Reduces to A_SF/FI on the target side. New: the heterogeneity calculation, with harm landing on those who stayed outside SPI.* Weakest link: verification at the encounter.
+*Verbatim final output of the subagent.*
 
-**2. Gambling-den: more executions times leakage.** SPI raises the execution rate, from 0 to every table. Misclassification ε turns that into real harm ε per encounter, so any ε > 0 is worse than the baseline. *June's classification point × the resist equilibrium.*
+I read 03 in full around the caravan section (lines ~200–335 and the questions at ~491), 01 down to threatener-neutrality, and grepped 05/08 for PI/FI. 04 I did not read closely. All payoffs below reuse 03's game M (rows = caravan/target, cols = bandit/threatener). In M the cells are: Give in → 3,3 without SPI and 4,4 with SPI; Resist → −2,−2 without SPI and 9,−1 with SPI.
 
-**3. Fungal-forest: third-party wardens.** This is 03's M_a, with the cost landing on villages outside the deal. *Almost entirely Kovařík's rangers.*
+**1. Glacier-mine: mixed population, real conflict goes from 0 to c**
+- **Setting:** Ice-haulers decide their policy before learning which claim-jumper they'll meet. A fraction c of jumpers can't join SPI (opaque, out of network, or committed in advance).
+- **Mechanism:** Resist pays 9−11c. Give in pays 4−c. So haulers resist whenever c < 1/2. Every hauler who meets a non-SPI jumper then gets the real (−2,−2). In the no-SPI default (give in, demand) no threat is ever executed. Under SPI, real executed threats happen at rate c. Haulers still gain overall (9−11c > 3 for c < 6/11), so they push for SPI anyway.
+- **Analogue:** labs harden AIs to refuse "because SPI exists", and those AIs then meet a non-transparent state actor.
+- **Novelty:** this reduces to A_SF/FI on the target's side (03's own "instruct to resist"; 05's FI). What's new is the heterogeneity calculation: the harm lands on exactly the counterparties who stayed outside SPI, and those are the least trustworthy ones.
+- **Weakest link:** it assumes policy is fixed before the counterpart's type is seen. If haulers can verify at the encounter, they resist only against SPI-users.
 
-**4. Dream-courier: threats turn into torture-until-you-pay.** SPI only redirects conditional threats, so couriers switch to harm-first-then-sell-relief. Harm h is executed in every encounter against original goals. *Partly new: adversarial selection into uncovered forms of coercion.* Weakest link: a broader trigger, though the first period of harm still lands.
+**2. Gambling-den: more executions times leakage**
+- **Setting:** The house extorts every table. Guards run a threat-triggered surrogate.
+- **Mechanism:** SPI moves the equilibrium from give-in (0 executions) to resist (an execution at every table). If the classifier misfires with probability ε, real harm per encounter goes from 0 to ε. Any ε > 0 is worse than the baseline.
+- **Analogue:** a cheap-retaliation norm combined with imperfect attribution.
+- **Novelty:** this reduces to June's classification point plus 03's resist equilibrium. The only new step is that SPI itself raises the execution rate that ε gets multiplied by.
+- **Weakest link:** an ε small enough to ignore, or implementing SPI as an action override with no classifier.
 
-**5. Glacier-mine (later): frozen commitments meet an SPI failure.** Locked-in resist policies plus infrastructure failure give synchronised (−2,−2). *New: the correlation, which matters for s-risk.*
+**3. Fungal-forest: third-party wardens**
+- **Setting:** Wardens extort loggers, and the tribute pays for burning blight that threatens villages outside the deal.
+- **Mechanism:** This is 03's M_a. SPI lets loggers resist, the wardens opt out, the blight spreads, and the villages lose K. The result is "Pareto" only over the two signatories.
+- **Analogue:** a coercive hegemon whose rents fund suppression of a worse actor.
+- **Novelty:** this almost entirely reduces to Kovařík's rangers example. The only addition is that the cost falls on non-signatories.
+- **Weakest link:** the wardens could be funded without threats.
 
-Verdict (agent D): #1 is strongest (closed form). #4 is the most genuinely new and the next one to formalise.
+**4. Dream-courier: threats turn into torture-until-you-pay**
+- **Setting:** Couriers can plant nightmares. Sleepers' guardians redirect explicit, conditional threats onto a surrogate.
+- **Mechanism:** An explicit threat leads to resistance, so the courier gets −1. A fait accompli (inflict harm h for real, then sell relief) is never classified as a threat, so the target pays 3−h and the courier gets about 3. Couriers switch to the fait accompli. Compared with the baseline (3,3) with h never executed, harm h is now executed in every encounter, against original goals.
+- **Analogue:** sanctions or hostage-taking replacing ultimatums.
+- **Novelty:** partly new. SPI only covers conditional threats, so it makes coercion that inflicts harm first (and is ongoing) relatively more profitable. This is adversarial selection, not just a noisy classifier.
+- **Weakest link:** "ongoing harm is a threat to continue" means a broader trigger could redirect the continuation. Even then, the first period of harm has already landed.
+
+**5. Glacier-mine (later): frozen commitments meet an SPI failure**
+- **Setting:** Early AIs lock in resist-policies (03 says this is the ESS). Later the SPI infrastructure fails, or a new power appears that isn't party to it.
+- **Mechanism:** This is candidate 1 with c jumping from 0 to about 1 for everyone at once. The result is synchronized (−2,−2), a correlated tail rather than independent incidents.
+- **Analogue:** commitment races; a single point of failure in verification.
+- **Novelty:** it reduces to candidate 1 plus lock-in. What's new is the correlation, which is the part that matters for s-risk.
+- **Weakest link:** commitments that are updateable or conditional.
+
+Candidates 1, 2 and 5 share one root: the target becomes more willing to resist once SPI exists. Only the place where the harm lands differs.
+
+**Verdict:** Candidate 1 is the strongest. It directly answers 03's open question ("threats carried out *because of* SPI") with a closed-form result: executed real threats rise from 0 to c for any c < 1/2, and the targets themselves still prefer adopting SPI. Its novelty is only partial (it is FI on the target's side). Candidate 4 is the most genuinely new and the most s-risk-shaped, but it isn't formalized yet; that's the next one to work up.
 
 ## The brief given to the agents
 
